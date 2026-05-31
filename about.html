@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Про мене</title>
+<link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    /* Стилі для адаптивного макету без фото */
+    .about-main-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 30px;
+      align-items: start;
+    }
+
+    /* Ліва колонка з текстом */
+    .about-content-left {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Права інфо-картка (заміна фотографії) */
+    .about-sidebar-right {
+      background: rgba(30, 41, 59, 0.5);
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 30px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      position: sticky;
+      top: 20px;
+    }
+
+    .developer-icon-box {
+      font-size: 4rem;
+      color: #3b82f6;
+      margin-bottom: 15px;
+      text-shadow: 0 0 15px rgba(59, 130, 246, 0.6);
+      animation: pulseIcon 2s infinite ease-in-out;
+    }
+
+    @keyframes pulseIcon {
+      0% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.05); opacity: 1; text-shadow: 0 0 25px rgba(59, 130, 246, 0.9); }
+      100% { transform: scale(1); opacity: 0.9; }
+    }
+
+    .sidebar-status {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.1);
+      color: #10b981;
+      border: 1px solid #10b981;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.85em;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    .sidebar-info-list {
+      text-align: left;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .sidebar-info-list li {
+      font-size: 0.9em;
+      color: #cbd5e1;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sidebar-info-list li i {
+      color: #3b82f6;
+      width: 16px;
+    }
+
+    /* Стилі для анімованих смужок навичок */
+    .skills-section {
+      margin-top: 20px;
+    }
+    
+    .skill-box {
+      margin-bottom: 20px;
+    }
+
+    .skill-info {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      color: #cbd5e1;
+      font-weight: 500;
+      font-size: 0.95em;
+    }
+
+    .skill-bar-bg {
+      width: 100%;
+      height: 10px;
+      background-color: #0f172a;
+      border-radius: 5px;
+      overflow: hidden;
+      border: 1px solid #334155;
+    }
+
+    .skill-bar-fill {
+      height: 100%;
+      width: 0; /* Анімується через JS */
+      background: linear-gradient(90deg, #3b82f6, #60a5fa);
+      border-radius: 5px;
+      transition: width 1.8s cubic-bezier(0.1, 0.8, 0.3, 1);
+      box-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+    }
+
+    /* Стилі для блоку Хронології (Timeline) */
+    .timeline-container {
+      margin-top: 25px;
+      background: rgba(30, 41, 59, 0.3);
+      border: 1px solid #334155;
+      padding: 25px;
+      border-radius: 8px;
+    }
+
+    .timeline-container h3 {
+      color: #3b82f6;
+      margin-top: 0;
+      margin-bottom: 25px;
+    }
+
+    .timeline {
+      position: relative;
+      border-left: 2px solid #334155;
+      padding-left: 20px;
+      margin-left: 10px;
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 25px;
+    }
+
+    .timeline-item:last-child {
+      margin-bottom: 5px;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      background-color: #3b82f6;
+      border: 2px solid #0f172a;
+      border-radius: 50%;
+      left: -28px;
+      top: 4px;
+      box-shadow: 0 0 8px #3b82f6;
+    }
+
+    .timeline-date {
+      font-size: 0.85em;
+      color: #3b82f6;
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+
+    .timeline-title {
+      font-weight: bold;
+      color: #f8fafc;
+      margin-bottom: 4px;
+    }
+
+    .timeline-desc {
+      color: #94a3b8;
+      font-size: 0.9em;
+      line-height: 1.5;
+    }
+
+    /* Адаптивність для планшетів та смартфонів */
+    @media (max-width: 900px) {
+      .about-main-grid {
+        grid-template-columns: 1fr;
+      }
+      .about-sidebar-right {
+        position: static;
+        order: -1; /* Виносимо картку наверх на мобільних */
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="cursor-dot"></div>
+  <div class="cursor-outline"></div>
+
+  <div id="progressBar"></div>
+
+  <div id="preloader">
+    <div class="loader"></div>
+    <p>Завантаження...</p>
+  </div>
+
+  <button id="topBtn" onclick="scrollToTop()">↑</button>
+
+  <header>
+    <h1>Мій блог</h1>
+    <div id="ping-indicator">
+  <i class="fas fa-signal"></i> Ping: <span id="ping-value">32</span>ms
+</div>
+    <div id="clock">Завантаження часу...</div>
+    <nav id="menu">
+      <a href="index.html">Головна</a>
+      <a href="blog.html">Блог</a>
+      <a href="about.html">Про мене</a>
+    </nav>
+    <div class="burger" onclick="toggleMenu()">
+      ☰
+    </div>
+  </header>
+
+  <main>
+
+    <section class="mini-hero">
+      <canvas id="matrixCanvas"></canvas>
+      <div class="mini-hero-content">
+        <h1>Про мене</h1>
+        <p>Дізнайтесь більше про автора блогу, навчання та мої IT-інтереси</p>
+      </div>
+    </section>
+
+    <section class="terminal">
+      <p>> Авторизація користувача...</p>
+      <p>> Студент спеціальності 122 «Комп'ютерні науки»</p>
+      <p>> Модулі профілю та інтерактивних технологій завантажено... OK</p>
+      <p>> Система активна</p>
+    </section>
+
+    <section class="article-box about-main-grid">
+
+      <div class="about-content-left">
+        <h2>Про автора блогу</h2>
+
+        <p>
+          Мене звати Максим, і я навчаюся у Відокремленому структурному підрозділі 
+          «Фаховий коледж транспорту та комп'ютерних технологій Національного університету 
+          «Чернігівська політехніка». Свій вибір я зробив свідомо, обравши спеціальність 
+          <strong>122 «Комп'ютерні науки»</strong>, оскільки саме цей напрямок відкриває безмежні 
+          можливості для створення інноваційних цифрових продуктів.
+        </p>
+
+        <p>
+          Мій фокус інтересів зараз зосереджений на сучасних інформаційних технологіях, адаптивній 
+          веб-розробці (Front-End) та ефективній монетизації онлайн-ресурсів. Я вірю, що успішний 
+          розробник повинен не лише вміти писати чистий та зрозумілий код, але й розуміти, як працює 
+          інтернет-маркетинг, оптимізація сайтів для пошукових систем (SEO) та інтеграція рекламних 
+          екосистем, таких як Google AdSense.
+        </p>
+
+        <div class="skills-section">
+          <h3>Мої технічні навички:</h3>
+
+          <div class="skill-box">
+            <div class="skill-info">
+              <span>HTML5 & CSS3 (Семантична верстка та адаптивний дизайн)</span>
+              <span>85%</span>
+            </div>
+            <div class="skill-bar-bg">
+              <div class="skill-bar-fill" data-progress="85%"></div>
+            </div>
+          </div>
+
+          <div class="skill-box">
+            <div class="skill-info">
+              <span>JavaScript & jQuery (Створення інтерактивних елементів сайту)</span>
+              <span>70%</span>
+            </div>
+            <div class="skill-bar-bg">
+              <div class="skill-bar-fill" data-progress="70%"></div>
+            </div>
+          </div>
+
+          <div class="skill-box">
+            <div class="skill-info">
+              <span>SQL & phpMyAdmin (Проєктування та адміністрування баз даних)</span>
+              <span>75%</span>
+            </div>
+            <div class="skill-bar-bg">
+              <div class="skill-bar-fill" data-progress="75%"></div>
+            </div>
+          </div>
+
+          <div class="skill-box">
+            <div class="skill-info">
+              <span>Visual Studio Code, Notepad++ & Локальні сервери</span>
+              <span>90%</span>
+            </div>
+            <div class="skill-bar-bg">
+              <div class="skill-bar-fill" data-progress="90%"></div>
+            </div>
+          </div>
+        </div>
+
+        <h3>Мої головні цілі:</h3>
+        <ul>
+          <li>Досконало опанувати Full-Stack розробку сучасних динамічних веб-ресурсів.</li>
+          <li>Створювати власні унікальні інтернет-проєкти з високою швидкістю роботи та оптимізованим SEO кодом.</li>
+          <li>Побудувати надійні джерела пасивного доходу в інтернеті за рахунок якісного контенту та рекламних інструментів.</li>
+        </ul>
+
+        <div class="timeline-container">
+          <h3>Хронологія розвитку проєкту:</h3>
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-date">Грудень 2025</div>
+              <div class="timeline-title">Основи інженерії даних</div>
+              <div class="timeline-desc">Опанування архітектури реляційних баз даних, написання перших запитів з операторами JOIN у phpMyAdmin.</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-date">Березень - Квітень 2026</div>
+              <div class="timeline-title">Мережі та Інтерактивність</div>
+              <div class="timeline-desc">Вивчення мережевих стеків OSI/TCP-IP. Додавання динамічних скриптів, бургер-меню та ефектів анімації на сайт за допомогою JavaScript.</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-date">Травень 2026</div>
+              <div class="timeline-title">Контент та Монетизація</div>
+              <div class="timeline-desc">Запуск масштабних лонгрідів про заробіток на фрілансі та комплексне технічне налаштування рекламної мережі Google AdSense.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-sidebar-right">
+        <div class="developer-icon-box">
+          <i class="fas fa-user-astronaut"></i>
+        </div>
+        <div class="sidebar-status">● SYSTEM ACTIVE</div>
+        
+        <ul class="sidebar-info-list">
+          <li><i class="fas fa-user"></i> <span><strong>Ім'я:</strong> Максим</span></li>
+          <li><i class="fas fa-graduation-cap"></i> <span><strong>Спеціальність:</strong> 122 Комп'ютерні науки</span></li>
+          <li><i class="fas fa-university"></i> <span><strong>Коледж:</strong> ФКТКТ ЧП</span></li>
+          <li><i class="fas fa-envelope"></i> <span><strong>Email:</strong> max7prim@icloud.com</span></li>
+          <li><i class="fas fa-code-branch"></i> <span><strong>Стек:</strong> HTML/CSS/JS/SQL</span></li>
+        </ul>
+      </div>
+
+    </section>
+
+    <section class="contact">
+      <h2>Зворотний зв’язок</h2>
+      <form action="https://formspree.io/f/mnjrvzlv" method="POST">
+        <input type="text" name="name" placeholder="Ваше ім’я" required>
+        <input type="email" name="email" placeholder="Ваш Email" required>
+        <textarea name="message" placeholder="Ваше повідомлення"></textarea>
+        <button type="submit" class="btn">Надіслати</button>
+      </form>
+    </section>
+
+  </main>
+
+  <footer>
+    <h3>Мій блог</h3>
+    <p>Блог про веб-розробку, заробіток в інтернеті та Google AdSense</p>
+    <div class="socials">
+      <a href="https://t.me/maksiimks18" target="_blank">
+        <i class="fab fa-telegram-plane"></i>
+      </a>
+      <a href="https://www.instagram.com/prymiren4ik?igsh=MTU1dHdpY2YydG5zeQ==" target="_blank">
+        <i class="fab fa-instagram"></i>
+      </a>
+      <a href="https://youtube.com/@kratko.o?si=4jG1XgESSZ9zLHEj" target="_blank">
+        <i class="fab fa-youtube"></i>
+      </a>
+    </div>
+    <p>© 2026 Всі права захищені</p>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById("menu").classList.toggle("active");
+    }
+  </script>
+
+  <script>
+    window.addEventListener("scroll", function () {
+      let btn = document.getElementById("topBtn");
+      if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+        btn.style.display = "block";
+      } else {
+        btn.style.display = "none";
+      }
+    });
+
+    function scrollToTop() {
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+    }
+  </script>
+
+  <script>
+    window.addEventListener("load", function () {
+      document.getElementById("preloader").style.display = "none";
+      
+      /* АНІМАЦІЯ СМУЖОК НАВИЧОК ПРИ ЗАВАНТАЖЕННІ СТОРІНКИ */
+      const skills = document.querySelectorAll('.skill-bar-fill');
+      skills.forEach(skill => {
+        const progress = skill.getAttribute('data-progress');
+        setTimeout(() => {
+          skill.style.width = progress;
+        }, 200);
+      });
+    });
+  </script>
+
+  <script>
+    window.addEventListener("scroll", function () {
+      let scrollTop = document.documentElement.scrollTop;
+      let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      let scrolled = (scrollTop / height) * 100;
+      document.getElementById("progressBar").style.width = scrolled + "%";
+    });
+  </script>
+
+  <script>
+    function updateClock() {
+      const clockElement = document.getElementById("clock");
+      if (!clockElement) return;
+      
+      const now = new Date();
+      let hours = now.getHours();
+      let minutes = now.getMinutes();
+      
+      hours = hours < 10 ? "0" + hours : hours;
+      minutes = minutes < 10 ? "0" + minutes : minutes;
+      
+      let greeting = "Привіт";
+      if (hours >= 5 && hours < 12) {
+        greeting = "Доброго ранку";
+      } else if (hours >= 12 && hours < 18) {
+        greeting = "Доброго дня";
+      } else if (hours >= 18 && hours < 24) {
+        greeting = "Доброго вечора";
+      } else {
+        greeting = "Доброї ночі";
+      }
+      
+      clockElement.innerHTML = `${greeting}! 🕒 ${hours}:${minutes}`;
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
+
+  <script>
+    (function() {
+      const canvas = document.getElementById('matrixCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      function resizeCanvas() {
+          canvas.width = canvas.parentElement.offsetWidth;
+          canvas.height = canvas.parentElement.offsetHeight;
+      }
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+
+      const chars = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZXYZアァカサタナハマヤャラワガザдабапаиууксуцнуфумуугзбудзуеекесеtenehemereгезедебепеоокосо关东区ともよろしヴッн";
+      const alphabet = chars.split("");
+      const fontSize = 14;
+      const columns = canvas.width / fontSize;
+      const rainDrops = [];
+      for (let x = 0; x < columns; x++) {
+          rainDrops[x] = Math.random() * -100;
+      }
+
+      function drawMatrix() {
+          ctx.fillStyle = 'rgba(30, 41, 59, 0.05)';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.fillStyle = '#3b82f6';
+          ctx.font = fontSize + 'px monospace';
+
+          for (let i = 0; i < rainDrops.length; i++) {
+              const text = alphabet[Math.floor(Math.random() * alphabet.length)];
+              ctx.fillText(text, i * fontSize, rainDrops[i] * fontSize);
+              if (rainDrops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                  rainDrops[i] = 0;
+              }
+              rainDrops[i]++;
+          }
+      }
+      setInterval(drawMatrix, 30);
+    })();
+  </script>
+
+  <script>
+    (function() {
+      const dot = document.querySelector('.cursor-dot');
+      const outline = document.querySelector('.cursor-outline');
+      if (!dot || !outline) return;
+
+      window.addEventListener('mousemove', function(e) {
+          const posX = e.clientX;
+          const posY = e.clientY;
+          dot.style.left = `${posX}px`;
+          dot.style.top = `${posY}px`;
+          outline.style.left = `${posX}px`;
+          outline.style.top = `${posY}px`;
+      });
+
+      const interactiveElements = document.querySelectorAll('a, button, input, textarea, .burger, .post-card, .socials a');
+      interactiveElements.forEach(el => {
+          el.addEventListener('mouseenter', () => {
+              dot.classList.add('hovered');
+              outline.classList.add('hovered');
+          });
+          el.addEventListener('mouseleave', () => {
+              dot.classList.remove('hovered');
+              outline.classList.remove('hovered');
+          });
+      });
+    })();
+  </script>
+
+  <script>
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'h') window.location.href = 'index.html';
+    if (e.key === 'b') window.location.href = 'blog.html';
+    if (e.key === 'a') window.location.href = 'about.html';
+  });
+</script>
+
+<script>
+  setInterval(() => {
+    let ping = Math.floor(Math.random() * (50 - 20 + 1)) + 20;
+    document.getElementById('ping-value').innerText = ping;
+  }, 2000);
+</script>
+
+</body>
+</html>

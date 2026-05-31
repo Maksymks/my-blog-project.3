@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Що таке Google AdSense: Повний технічний гайд</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    /* Стилі для аналітичних таблиць та блоків у статті */
+    .article-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 25px 0;
+      font-size: 0.95em;
+      min-width: 400px;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    }
+    .article-table th {
+      background-color: #3b82f6;
+      color: #ffffff;
+      text-align: left;
+      font-weight: bold;
+      padding: 12px 15px;
+    }
+    .article-table td {
+      padding: 12px 15px;
+      border-bottom: 1px solid #334155;
+      color: #cbd5e1;
+      background-color: #1e293b;
+    }
+    .article-table tr:last-of-type td {
+      border-bottom: 2px solid #3b82f6;
+    }
+    .code-snippet-box {
+      background-color: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 6px;
+      padding: 15px;
+      margin: 20px 0;
+      font-family: 'Courier New', Courier, monospace;
+      color: #38bdf8;
+      overflow-x: auto;
+    }
+    .warning-box {
+      background: linear-gradient(135deg, #1e293b, #2d1b1b);
+      border-left: 4px solid #ef4444;
+      padding: 20px;
+      margin: 25px 0;
+      border-radius: 0 8px 8px 0;
+    }
+    .warning-box h4 {
+      margin-top: 0;
+      color: #ef4444;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="cursor-dot"></div>
+  <div class="cursor-outline"></div>
+
+  <div id="progressBar"></div>
+
+  <div id="preloader">
+    <div class="loader"></div>
+    <p>Завантаження...</p>
+  </div>
+
+  <button id="topBtn" onclick="scrollToTop()">↑</button>
+
+  <header>
+    <h1>Мій блог</h1>
+    <div id="clock">Завантаження часу...</div>
+    <nav id="menu">
+      <a href="index.html">Головна</a>
+      <a href="blog.html">Блог</a>
+      <a href="about.html">Про мене</a>
+    </nav>
+    <div class="burger" onclick="toggleMenu()">
+      ☰
+    </div>
+  </header>
+
+  <main>
+
+    <section class="mini-hero">
+      <canvas id="matrixCanvas"></canvas>
+      <div class="mini-hero-content">
+        <h1>Що таке Google AdSense</h1>
+        <p>Повний гайд по монетизації веб-сайтів, налаштуванню блогів та оптимізації рекламного прибутку</p>
+      </div>
+    </section>
+
+    <section class="terminal">
+      <p>> Підключення до серверів Google AdSense API v2...</p>
+      <p>> Перевірка сертифікатів безпеки домену... OK</p>
+      <p>> Рекламні модулі та скрипти синхронізовано з localhost</p>
+    </section>
+
+    <div class="article-box">
+      
+      <a href="blog.html" class="back-to-blog-btn">← Назад до блогу</a>
+
+      <div style="margin-top: 20px;">
+        <span class="category-tag">Монетизація</span>
+        <div class="post-meta" style="margin-top: 5px; margin-bottom: 15px;">
+          <span>📅 28.05.2026</span>
+          <span>⏳ 18 хв читання</span>
+        </div>
+      </div>
+
+      <h2>Що таке Google AdSense: Як перетворити трафік сайту на реальний заробіток</h2>
+
+      <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1200&auto=format&fit=crop" class="article-image" alt="Панель аналітики та монетизації Google AdSense">
+
+      <p>Створення якісного текстового контенту, стильна ручна верстка інтерфейсу та успішний запуск власного вебресурсу — це лише перша сходинка в житті будь-якого цифрового проекту. Коли на ваш сайт починають регулярно заходити перші постійні користувачі з пошукових систем, постає цілком логічне фінансове запитання: як компенсувати регулярні витрати на хостинг, щорічну купівлю домену та особистий час, витрачений на проектування коду? Найпопулярніша, надійна та перевірена часом відповідь у світі сучасного веб-девелопменту — це інтеграція офіційної контекстної реклами від платформи <strong>Google AdSense</strong>.</p>
+
+      <p>Ця система є абсолютним глобальним лідером у сфері інтернет-монетизації завдяки своїй прозорості, гнучкості алгоритмів та автоматизації всіх процесів. Вона виступає надійним технологічним посередником між рекламодавцями з усього світу, які прагнуть продати свій продукт чи послугу, та власниками сайтів (веб-майстрами), які мають якісний майданчик для демонстрації цих оголошень. Вам не потрібно шукати клієнтів вручну, надсилати комерційні пропозиції чи укладати складні паперові договори — Google робить усю рутинну та аналітичну роботу за вас.</p>
+
+      <div class="ads">
+        <p>🔸 Рекламний блок Google AdSense</p>
+      </div>
+
+      <h3>1. Як працює технологічна екосистема AdSense зсередини</h3>
+      <p>Весь процес взаємодії всередині рекламної мережі побудований на базі високих технологій та аукціону в реальному часі (Real-Time Bidding). З одного боку існує кабінет Google Ads, де бізнеси створюють оголошення, завантажують графічні банери та налаштовують свої бюджети просування. З іншого боку — ваш сайт, підключений через JS-скрипт до AdSense. Коли звичайний відвідувач завантажує сторінку вашого блогу у своєму браузері, за соті частки секунди на серверах Google відбувається міні-аукціон: система миттєво обирає оголошення з найвищою ставкою і показує його на екрані.</p>
+      
+      <p>Алгоритми Google AdSense використовують складні моделі машинного навчання. Вони детально сканують семантичне ядро вашої сторінки (теги заголовків, параграфи, мета-описи), визначають мову сайту та враховують попередню історію пошукових інтересів конкретного відвідувача. Наприклад, якщо ваш проект присвячений веб-розробці, базам даних SQL, створенню таблиць чи CSS-стилям, то читачам автоматично транслюватиметься реклама професійних ІТ-курсів, хмарних серверів, реєстраторів доменів або сучасної техніки. Це забезпечує максимальну зацікавленість аудиторії та високий дохід веб-майстра.</p>
+
+      <div class="ads">
+        <p>🔸 Тут може бути реклама</p>
+      </div>
+
+      <h3>2. Ключові метрики AdSense: За що саме нараховуються кошти</h3>
+      <p>Для успішного керування заробітком необхідно чітко орієнтуватися у внутрішній термінології та метриках аналітичної панелі Google. Дохід формується на основі наступних показників:</p>
+
+      <table class="article-table">
+        <thead>
+          <tr>
+            <th>Абревіатура</th>
+            <th>Повна назва</th>
+            <th>Що означає та як розраховується</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>CPC</strong></td>
+            <td>Cost Per Click</td>
+            <td>Ціна за клік. Сума грошей, яку ви отримуєте, коли користувач натискає на рекламне оголошення на вашому сайті.</td>
+          </tr>
+          <tr>
+            <td><strong>CPM</strong></td>
+          </tr>
+            <td>Cost Per Mille</td>
+            <td>Оплата за покази. Фіксований дохід за кожні 1000 чистих завантажень рекламного банера на екранах відвідувачів.</td>
+          <tr>
+            <td><strong>CTR</strong></td>
+            <td>Click-Through Rate</td>
+            <td>Показник клікабельності. Співвідношення кількості кліків до загальної кількості переглядів сторінки, виражене у відсотках.</td>
+          </tr>
+          <tr>
+            <td><strong>RPM</strong></td>
+            <td>Revenue Per Mille</td>
+            <td>Середній дохід сторінки. Показує, скільки сумарно заробив ваш сайт на кожну тисячу переглядів контенту.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>Вартість одного кліку (CPC) не є фіксованою. Вона динамічно залежить від географічного розташування вашої аудиторії та конкурентності ніші. Трафік із країн Західної Європи та США оцінюється рекламодавцями значно дорожче, ніж внутрішній ринок, через вищу купівельну спроможність населення.</p>
+
+      <div class="ads">
+        <p>🔸 Автоматична реклама</p>
+      </div>
+
+      <h3>3. Сучасні типи рекламних блоків у 2026 році</h3>
+      <p>Щоб реклама гарно інтегрувалася у ваш унікальний CSS-дизайн і не псувала користувацький досвід (UX), Google пропонує кілька високоефективних форматів оголошень:</p>
+
+      <ul>
+        <li><strong>Текстові та банерні блоки:</strong> Класичний і найнадійніший варіант. Вони є повністю адаптивними (Responsive). Це означає, що банер самостійно змінює свої пропорції, ширину та висоту залежно від того, відкрили сайт із величезного монітора чи з компактного смартфона.</li>
+        <li><strong>Нативні оголошення (In-feed та In-article):</strong> Реклама, яка створюється спеціально для інтеграції всередину списків ваших статей або між абзацами довгого тексту. Вона автоматично переймає шрифти, кольори посилань та загальний стиль вашої верстки, сприймаючись користувачами як частина статті.</li>
+        <li><strong>Multiplex-блоки:</strong> Велика контентна сітка, яка зазвичай розміщується під статтею перед початком футера. Вона пропонує користувачу суміш із корисних внутрішніх матеріалів сайту та рекламних посилань, суттєво збільшує CTR.</li>
+        <li><strong>Автоматизована реклама (Auto Ads):</strong> Режим, що працює на базі штучного інтелекту. Ви просто розміщуєте один універсальний JS-код у шапці сайту, а робот Google самостійно тестує різні зони сторінки та вбудовує туди банери без порушення структури сайту.</li>
+      </ul>
+
+      <div class="warning-box">
+        <h4><i class="fas fa-ban"></i> Суворе попередження системи безпеки</h4>
+        <p>Ніколи, за жодних обставин не намагайтеся самостійно клікати по рекламних банерах на своєму сайті чи просити знайомих робити це з метою штучного заробітку. Антифрод-система Google миттєво фіксує аномальну поведінку, аналізує куки, IP-адреси та накладає довічний бан на ваш акаунт AdSense без права виведення накопичених коштів!</p>
+      </div>
+
+      <h3>4. Технічний крок: Захист домену та налаштування файлу ads.txt</h3>
+      <p>Для того, щоб захистити свій сайт від шахрайства та підробки рекламних місць, Google вимагає обов'язкового налаштування спеціального конфігураційного файлу під назвою <code>ads.txt</code> (Authorized Digital Sellers). Це звичайний текстовий документ, який ви повинні створити в Notepad++ і завантажити у кореневу директорію свого сайту на хостингу, щоб він був доступний за адресою <code>вашсайт.com/ads.txt</code>.</p>
+      
+      <p>Всередині цього файлу прописується всього один рядок, який чітко ідентифікує вас як офіційного продавця реклами. Приклад структури файлу:</p>
+      
+      <div class="code-snippet-box">
+        google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
+      </div>
+
+      <p>Де <code>pub-0000000000000000</code> — це ваш унікальний персональний ідентифікатор видавця, який ви отримуєте відразу після успішної реєстрації в особистому кабінеті AdSense. Наявність цього файлу є обов'язковою у 2026 році: без нього Google почне обмежувати покази банерів на вашому вебресурсі.</p>
+
+      <h3>5. Секрети оптимізації доходів та робота з кодом</h3>
+      <p>Просто вставити код реклами на сайт — це лише половина справи. Щоб витиснути максимум із трафіку, дотримуйтеся важливих технічних порад:</p>
+      <ul>
+        <li><strong>Контролюйте швидкість завантаження:</strong> Рекламні JS-скрипти підвантажуються асинхронно, але якщо на вашому сайті занадто багато важкої графіки, завантаження банерів може затримуватися. Користувач просто проскролить сторінку до того, як реклама з'явиться, і ви втратите показ. Оптимізуйте зображення через Photoshop або сервіси стиснення контенту.</li>
+        <li><strong>Тестуйте «гарячі» зони:</strong> Найбільше кліків і доходу приносять блоки, розміщені у верхній частині сайту (Above the fold), відразу під головним заголовком <code>&lt;h1&gt;</code> або всередині перших трьох абзаців тексту, де фокус уваги читача є максимальним.</li>
+        <li><strong>Фільтруйте категорії оголошень:</strong> В особистому кабінеті AdSense ви можете зайти в меню «Центр перевірки оголошень» та заблокувати показ реклами низької якості, шокуючого контенту або тематик, які категорично не відповідають інтересам вашої ІТ-аудиторії.</li>
+      </ul>
+
+      <div class="ads">
+        <p>🔸 SEO та реклама</p>
+      </div>
+
+      <h3>Висновок</h3>
+      <p>Google AdSense — це потужний, надійний та перевірений роками інструмент, здатний перетворити ваше хобі у сфері веб-розробки на стабільне джерело автоматизованого пасивного доходу. Поєднуючи чисту верстку HTML/CSS, написання оптимізованих статей та дотримання правил безпеки Google, ви зможете збудувати успішний контентний проект, який приноситиме кошти 24/7, дозволяючи вам вільно розвиватися як професійний розробник та створювати нові круті цифрові продукти.</p>
+
+    </div>
+
+  </main>
+
+  <footer>
+    <h3>Мій блог</h3>
+    <p>Блог про веб-розробку, заробіток в інтернеті та Google AdSense</p>
+    <div class="socials">
+      <a href="https://t.me/maksiimks18" target="_blank">
+        <i class="fab fa-telegram-plane"></i>
+      </a>
+      <a href="https://www.instagram.com/prymiren4ik?igsh=MTU1dHdpY2YydG5zeQ==" target="_blank">
+        <i class="fab fa-instagram"></i>
+      </a>
+      <a href="https://youtube.com/@kratko.o?si=4jG1XgESSZ9zLHEj" target="_blank">
+        <i class="fab fa-youtube"></i>
+      </a>
+    </div>
+    <p>© 2026 Всі права захищені</p>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById("menu").classList.toggle("active");
+    }
+  </script>
+
+  <script>
+    window.addEventListener("scroll", function () {
+      let btn = document.getElementById("topBtn");
+      if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+        btn.style.display = "block";
+      } else {
+        btn.style.display = "none";
+      }
+    });
+
+    function scrollToTop() {
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+    }
+  </script>
+
+  <script>
+    window.addEventListener("load", function () {
+      document.getElementById("preloader").style.display = "none";
+    });
+  </script>
+
+  <script>
+    window.addEventListener("scroll", function () {
+      let scrollTop = document.documentElement.scrollTop;
+      let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      let scrolled = (scrollTop / height) * 100;
+      document.getElementById("progressBar").style.width = scrolled + "%";
+    });
+  </script>
+
+  <script>
+    function updateClock() {
+      const clockElement = document.getElementById("clock");
+      if (!clockElement) return;
+      
+      const now = new Date();
+      let hours = now.getHours();
+      let minutes = now.getMinutes();
+      
+      hours = hours < 10 ? "0" + hours : hours;
+      minutes = minutes < 10 ? "0" + minutes : minutes;
+      
+      let greeting = "Привіт";
+      if (hours >= 5 && hours < 12) {
+        greeting = "Доброго ранку";
+      } else if (hours >= 12 && hours < 18) {
+        greeting = "Доброго дня";
+      } else if (hours >= 18 && hours < 24) {
+        greeting = "Доброго вечора";
+      } else {
+        greeting = "Доброї ночі";
+      }
+      
+      clockElement.innerHTML = `${greeting}! 🕒 ${hours}:${minutes}`;
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
+
+  <script>
+    (function() {
+      const canvas = document.getElementById('matrixCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      function resizeCanvas() {
+          canvas.width = canvas.parentElement.offsetWidth;
+          canvas.height = canvas.parentElement.offsetHeight;
+      }
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+
+      const chars = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZXYZアァカサタナハマヤャラワガザダバパイウゥクスツヌフムユュルグズブヅプエェケセテネヘメレгезедебепеоокосотонохомояоловогозодобопоヴッн";
+      const alphabet = chars.split("");
+      const fontSize = 14;
+      const columns = canvas.width / fontSize;
+      const rainDrops = [];
+      for (let x = 0; x < columns; x++) {
+          rainDrops[x] = Math.random() * -100;
+      }
+
+      function drawMatrix() {
+          ctx.fillStyle = 'rgba(30, 41, 59, 0.05)';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.fillStyle = '#3b82f6';
+          ctx.font = fontSize + 'px monospace';
+
+          for (let i = 0; i < rainDrops.length; i++) {
+              const text = alphabet[Math.floor(Math.random() * alphabet.length)];
+              ctx.fillText(text, i * fontSize, rainDrops[i] * fontSize);
+              if (rainDrops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                  rainDrops[i] = 0;
+              }
+              rainDrops[i]++;
+          }
+      }
+      setInterval(drawMatrix, 30);
+    })();
+  </script>
+
+  <script>
+    (function() {
+      const dot = document.querySelector('.cursor-dot');
+      const outline = document.querySelector('.cursor-outline');
+      if (!dot || !outline) return;
+
+      window.addEventListener('mousemove', function(e) {
+          const posX = e.clientX;
+          const posY = e.clientY;
+          dot.style.left = `${posX}px`;
+          dot.style.top = `${posY}px`;
+          outline.style.left = `${posX}px`;
+          outline.style.top = `${posY}px`;
+      });
+
+      const interactiveElements = document.querySelectorAll('a, button, input, textarea, .burger, .back-to-blog-btn, .socials a');
+      interactiveElements.forEach(el => {
+          el.addEventListener('mouseenter', () => {
+              dot.classList.add('hovered');
+              outline.classList.add('hovered');
+          });
+          el.addEventListener('mouseleave', () => {
+              dot.classList.remove('hovered');
+              outline.classList.remove('hovered');
+          });
+      });
+    })();
+  </script>
+
+</body>
+</html>

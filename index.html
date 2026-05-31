@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8204018388035750"
+     crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мій блог</title>
+<link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+  <div class="cursor-dot"></div>
+  <div class="cursor-outline"></div>
+
+ <div id="preloader">
+  <div id="terminal-log">
+    <p>> Initializing connection...</p>
+    <p>> Loading assets...</p>
+    <p>> Security protocols active...</p>
+    <p>> Access Granted.</p>
+  </div>
+</div>
+
+  <button id="topBtn" onclick="scrollToTop()">↑</button>
+
+  <header>
+    <h1>Мій блог</h1>
+    <div id="ping-indicator">
+  <i class="fas fa-signal"></i> Ping: <span id="ping-value">32</span>ms
+</div>
+    <div id="clock">Завантаження часу...</div>
+    <nav id="menu">
+      <a href="index.html">Головна</a>
+      <a href="blog.html">Блог</a>
+      <a href="about.html">Про мене</a>
+    </nav>
+    <div class="burger" onclick="toggleMenu()">
+      ☰
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <canvas id="matrixCanvas"></canvas>
+      <div class="hero-content">
+      <h1><span id="typed-text"></span><span class="cursor">_</span></h1>
+
+<script>
+  const text = "Привіт, я Максим. Розробляю майбутнє...";
+  let i = 0;
+  function type() {
+    if (i < text.length) {
+      document.getElementById("typed-text").innerHTML += text.charAt(i);
+      i++;
+      setTimeout(type, 100);
+    }
+  }
+  window.onload = type; // Запускається при повному завантаженні
+</script>
+        <h2>Ласкаво просимо до мого блогу</h2>
+        <p>Статті про програмування, технології та онлайн-заробіток</p>
+        <a href="blog.html" class="hero-btn">Читати блог</a>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div class="stat-box">
+        <h3>50+</h3>
+        <p>Статей</p>
+      </div>
+      <div class="stat-box">
+        <h3>1000+</h3>
+        <p>Відвідувачів</p>
+      </div>
+      <div class="stat-box">
+        <h3>24/7</h3>
+        <p>Оновлення</p>
+      </div>
+    </section>
+
+    <section class="quote">
+      <h2>
+        "Успіх у цифровому світі починається зі створення власного контенту"
+      </h2>
+    </section>
+
+    <section class="news">
+      <h2>Останні новини</h2>
+      
+      <div class="news-box">
+        <h3>Новий дизайн блогу</h3>
+        <p>На сайті було оновлено дизайн та додано адаптивність для мобільних пристроїв.</p>
+      </div>
+
+      <div class="news-box">
+        <h3>Додано Google AdSense</h3>
+        <p>Реалізовано рекламні блоки для монетизації веб-сайту.</p>
+      </div>
+
+      <div class="news-box">
+        <h3>Запуск пошуку по сайту</h3>
+        <p>Користувачі можуть швидко знаходити потрібні статті.</p>
+      </div>
+    </section>
+
+    <section class="terminal">
+      <p id="typing1"></p>
+      <p id="typing2"></p>
+      <p id="typing3"></p>
+    </section>
+
+    <div class="ads">
+      <h3>Реклама</h3>
+      <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+      <ins class="adsbygoogle"
+        style="display:block"
+        data-ad-client="ca-pub-XXXXXXXXXXXX"
+        data-ad-slot="1234567890"
+        data-ad-format="auto">
+      </ins>
+      <script>
+        (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+    </div>
+
+  </main>
+
+  <footer>
+    <h3>Мій блог</h3>
+    <p>Блог про веб-розробку, заробіток в інтернеті та Google AdSense</p>
+    <div class="socials">
+      <a href="https://t.me/maksiimks18" target="_blank">
+        <i class="fab fa-telegram-plane"></i>
+      </a>
+      <a href="https://www.instagram.com/prymiren4ik?igsh=MTU1dHdpY2YydG5zeQ==" target="_blank">
+        <i class="fab fa-instagram"></i>
+      </a>
+      <a href="https://youtube.com/@kratko.o?si=4jG1XgESSZ9zLHEj" target="_blank">
+        <i class="fab fa-youtube"></i>
+      </a>
+    </div>
+    <p>© 2026 Всі права захищені</p>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById("menu").classList.toggle("active");
+    }
+  </script>
+
+  <script>
+    window.addEventListener("scroll", function () {
+      let btn = document.getElementById("topBtn");
+      if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+        btn.style.display = "block";
+      } else {
+        btn.style.display = "none";
+      }
+    });
+
+    function scrollToTop() {
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+    }
+  </script>
+
+  <script>
+    window.addEventListener("scroll", function () {
+      let elements = document.querySelectorAll(".post, .news-box, .stat-box");
+      elements.forEach(function (el) {
+        let position = el.getBoundingClientRect().top;
+        let screen = window.innerHeight;
+        if (position < screen - 100) {
+          el.classList.add("show");
+        }
+      });
+    });
+  </script>
+
+  <script>
+    window.addEventListener("load", function () {
+      document.getElementById("preloader").style.display = "none";
+    });
+  </script>
+
+  <script>
+    window.addEventListener("scroll", function () {
+      let scrollTop = document.documentElement.scrollTop;
+      let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      let scrolled = (scrollTop / height) * 100;
+      document.getElementById("progressBar").style.width = scrolled + "%";
+    });
+  </script>
+
+  <script>
+    const text1 = "> Запуск системи...";
+    const text2 = "> Google AdSense підключено";
+    const text3 = "> Веб-блог успішно запущено";
+
+    function typeText(id, text, speed, delay) {
+      setTimeout(() => {
+        let i = 0;
+        function typing() {
+          if (i < text.length) {
+            document.getElementById(id).innerHTML += text.charAt(i);
+            i++;
+            setTimeout(typing, speed);
+          }
+        }
+        typing();
+      }, delay);
+    }
+
+    typeText("typing1", text1, 50, 0);
+    typeText("typing2", text2, 50, 1800);
+    typeText("typing3", text3, 50, 4000);
+  </script>
+
+  <script>
+    function updateClock() {
+      const clockElement = document.getElementById("clock");
+      if (!clockElement) return;
+      
+      const now = new Date();
+      let hours = now.getHours();
+      let minutes = now.getMinutes();
+      
+      hours = hours < 10 ? "0" + hours : hours;
+      minutes = minutes < 10 ? "0" + minutes : minutes;
+      
+      let greeting = "Привіт";
+      if (hours >= 5 && hours < 12) {
+        greeting = "Доброго ранку";
+      } else if (hours >= 12 && hours < 18) {
+        greeting = "Доброго дня";
+      } else if (hours >= 18 && hours < 24) {
+        greeting = "Доброго вечора";
+      } else {
+        greeting = "Доброї ночі";
+      }
+      
+      clockElement.innerHTML = `${greeting}! 🕒 ${hours}:${minutes}`;
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
+
+  <script>
+    const canvas = document.getElementById('matrixCanvas');
+    const ctx = canvas.getContext('2d');
+
+    function resizeCanvas() {
+        canvas.width = canvas.parentElement.offsetWidth;
+        canvas.height = canvas.parentElement.offsetHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    const katakana = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZアイウエオカキクケコサシスセソ";
+    const alphabet = katakana.split("");
+    const fontSize = 16;
+    const columns = canvas.width / fontSize;
+    const rainDrops = [];
+    for (let x = 0; x < columns; x++) {
+        rainDrops[x] = 1;
+    }
+
+    function drawMatrix() {
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.05)'; 
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = '#3b82f6'; 
+        ctx.font = fontSize + 'px monospace';
+
+        for (let i = 0; i < rainDrops.length; i++) {
+          const text = alphabet[Math.floor(Math.random() * alphabet.length)];
+          ctx.fillText(text, i * fontSize, rainDrops[i] * fontSize);
+
+          if (rainDrops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+            rainDrops[i] = 0;
+          }
+          rainDrops[i]++;
+        }
+    }
+    setInterval(drawMatrix, 30);
+  </script>
+
+  <script>
+    (function() {
+      const dot = document.querySelector('.cursor-dot');
+      const outline = document.querySelector('.cursor-outline');
+      if (!dot || !outline) return;
+
+      window.addEventListener('mousemove', function(e) {
+          const posX = e.clientX;
+          const posY = e.clientY;
+          dot.style.left = `${posX}px`;
+          dot.style.top = `${posY}px`;
+          outline.style.left = `${posX}px`;
+          outline.style.top = `${posY}px`;
+      });
+
+      const interactiveElements = document.querySelectorAll('a, button, input, textarea, .burger, .post-card, .socials a');
+      interactiveElements.forEach(el => {
+          el.addEventListener('mouseenter', () => {
+              dot.classList.add('hovered');
+              outline.classList.add('hovered');
+          });
+          el.addEventListener('mouseleave', () => {
+              dot.classList.remove('hovered');
+              outline.classList.remove('hovered');
+          });
+      });
+    })();
+  </script>
+
+<script>
+  document.addEventListener('keydown', function(e) {
+    if (e.key === "Escape") {
+      document.body.style.filter = "invert(1) grayscale(1)";
+      alert("КРИТИЧНА ПОМИЛКА СИСТЕМИ!");
+    }
+  });
+</script>
+
+<script>
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'h') window.location.href = 'index.html';
+    if (e.key === 'b') window.location.href = 'blog.html';
+    if (e.key === 'a') window.location.href = 'about.html';
+  });
+</script>
+
+<script>
+  setInterval(() => {
+    let ping = Math.floor(Math.random() * (50 - 20 + 1)) + 20;
+    document.getElementById('ping-value').innerText = ping;
+  }, 2000);
+</script>
+
+</body>
+</html>
